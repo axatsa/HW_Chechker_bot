@@ -10,7 +10,17 @@ router = Router()
 @router.message(CommandStart())
 async def start(message: Message, state: FSMContext):
     await state.set_state(UserStates.choosing_subject)
-    await message.answer("👋 Привет! Выберите предмет:", reply_markup=subject_kb())
+    await message.answer(
+        "👋 Привет! Я помогу с домашними заданиями.\n\n"
+        "📘 Английский — откроет IELTS: Task 1 (графики и таблицы), "
+        "Task 2 (эссе) и Speaking (голосовые ответы). В /help: General — проверка английского, "
+        "Тесты — ответы на вопросы с вариантами.\n"
+        "➗ Математика — решение по шагам и графики. Команда /checkmath проверит ваше решение и найдёт ошибку.\n\n"
+        "📎 Отправляйте текст, фото или PDF до 20 страниц. Голосовые сообщения принимаются в IELTS Speaking.\n"
+        "После ответа можно уточнить, попросить объяснить подробнее, решить иначе или перевести.\n\n"
+        "Выберите предмет кнопкой ниже:",
+        reply_markup=subject_kb(),
+    )
 
 
 @router.message(Command("help"))
