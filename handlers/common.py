@@ -29,10 +29,12 @@ def subject_kb():
 
 def english_kb():
     b = InlineKeyboardBuilder()
+    b.button(text="General English", callback_data="mode:general")
+    b.button(text="Тесты", callback_data="mode:tests")
     b.button(text="Writing Task 1", callback_data="mode:ielts_task1")
     b.button(text="Writing Task 2", callback_data="mode:ielts_task2")
     b.button(text="Speaking 🎙", callback_data="mode:ielts_speaking")
-    b.adjust(1)
+    b.adjust(2, 2, 1)
     return b.as_markup()
 
 

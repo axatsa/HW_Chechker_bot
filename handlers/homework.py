@@ -253,7 +253,7 @@ async def fallback_subject(message: Message):
 
 @router.message(UserStates.choosing_english_type)
 async def fallback_english(message: Message):
-    await message.answer("Выберите IELTS Writing Task 1, Task 2 или Speaking через /english.")
+    await message.answer("Нажмите одну из кнопок меню английского или выберите предмет на панели внизу.")
 
 
 @router.message(UserStates.active)
