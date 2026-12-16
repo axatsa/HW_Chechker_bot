@@ -13,11 +13,6 @@ WORKDIR /app
 # Create a non-root user for security
 RUN groupadd -r botuser && useradd -r -g botuser botuser
 
-# Install system dependencies if needed
-# We keep it minimal to reduce attack surface
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    && rm -rf /var/lib/apt/lists/*
-
 # Copy only requirements first to leverage Docker cache
 COPY requirements.txt .
 

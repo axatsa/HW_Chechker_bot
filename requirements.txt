@@ -1,4 +1,11 @@
 aiogram==3.17.0
-google-generativeai>=0.8.3
+google-genai>=1.0.0
 python-dotenv==1.0.1
 Pillow==11.1.0
+aiosqlite>=0.20.0
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+matplotlib>=3.8.0
+sympy>=1.12
+pypdf>=4.0.0
+ruff>=0.5.0

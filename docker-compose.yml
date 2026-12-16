@@ -5,5 +5,5 @@ services:
     restart: always
     env_file:
       - .env
-    # Volumes removed for production to keep code inside the image
-    # and not exposed on the host filesystem directly in the project folder.
+    volumes:
+      - ./data:/app/data
